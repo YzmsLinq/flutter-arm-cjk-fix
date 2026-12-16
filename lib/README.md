@@ -2,27 +2,41 @@
 
 This directory contains custom-compiled Flutter Engine shared libraries that fix the fontconfig issue on ARM64 Linux systems.
 
+`SHA256SUMS` contains the SHA-256 digest for every prebuilt Engine in this
+directory. The client refuses newly downloaded files that are missing from the
+manifest or fail checksum verification.
+
+Flutter has merged the upstream fix in
+[flutter/flutter#180235](https://github.com/flutter/flutter/pull/180235). From
+the expected stable release Flutter 3.50.0 onward, the official ARM64 Linux
+Desktop Engine should already include Fontconfig support. `flutter-font-fix`
+therefore skips SO replacement and font mapping for Flutter 3.50.0 or newer.
+This directory is only needed for older Flutter versions that still ship without
+the official fix.
+
 ## Available Versions
 
 - `libflutter_linux_gtk.so.X.Y.Z` - Compiled with fontconfig support for Flutter X.Y.Z
   - Fixes: Root cause of CJK character rendering on ARM64
-  - Auto-detected from app source code (.fvmrc)
+  - Matched using the Flutter Engine hash embedded in the app's shared library
 
 ## Usage
 
 The `flutter-font-fix` script automatically:
-1. Detects the app's Flutter version from GitHub source (.fvmrc)
-2. Checks if a matching SO file exists in this directory
-3. Mounts the SO file to replace the official one
+1. Extracts the 40-character Engine hash from the app's `libflutter_linux_gtk.so`
+2. Resolves the hash through `flutter.engine.hash.version`
+3. Skips repair if the detected Flutter version is 3.50.0 or newer
+4. Checks if a matching SO file exists locally or in this repository for older versions
+5. Mounts the SO file to replace the official one
 
 No manual version mapping needed!
 
 ## Build Information
 
 These libraries were compiled from Flutter Engine source with the following modifications:
-- `flutter_use_fontconfig = true` in args.gn
+- `--enable-fontconfig` passed to `flutter/tools/gn`
 - Target: linux-arm64
-- Mode: debug/profile/release
+- Mode: release
 
 For build instructions, see `../FONTCONFIG_BUG_INVESTIGATION.md`
 
@@ -36,9 +50,7 @@ lib/libflutter_linux_gtk.so.3.35.3
 sudo flutter-font-fix -a desktop-security-center
 
 # Output:
-# [INFO] Auto-detecting Flutter version...
-#        Repository: https://github.com/canonical/desktop-security-center
-#        Commit: d93b42d
+# [INFO] Auto-detecting Flutter version from Engine hash...
 #        Flutter version: 3.35.3
 # [INFO] Found matching SO file!
 #        SO file: libflutter_linux_gtk.so.3.35.3
@@ -247,6 +259,183 @@ sudo flutter-font-fix -a desktop-security-center
 ## Flutter 3.44.4
 - Flutter Commit: ad70ec4617166f1c38e5d2bfd388af71fda14f06
 - Built on: 2026-06-25 02:54:11 UTC
+- Size: 16M
+- Platform: Linux ARM64
+- Build Type: Release
+- Features: Fontconfig enabled
+- Built by: GitHub Actions
+
+
+## Flutter 3.44.5
+- Flutter Commit: f94f4fc76b4d74543ed9b085bbd75341ef65de22
+- Built on: 2026-07-07 02:45:41 UTC
+- Size: 16M
+- Platform: Linux ARM64
+- Build Type: Release
+- Features: Fontconfig enabled
+- Built by: GitHub Actions
+
+
+## Flutter 3.44.6
+- Flutter Commit: ee80f08bbf97172ec030b8751ceab557177a34a6
+- Built on: 2026-07-09 20:24:31 UTC
+- Size: 16M
+- Platform: Linux ARM64
+- Build Type: Release
+- Features: Fontconfig enabled
+- Built by: GitHub Actions
+
+
+## Flutter 3.44.7
+- Flutter Commit: 84fc5cbb223bc12f83d65b647ff8a56caf779ffd
+- Built on: 2026-07-20 20:33:37 UTC
+- Size: 16M
+- Platform: Linux ARM64
+- Build Type: Release
+- Features: Fontconfig enabled
+- Built by: GitHub Actions
+
+
+## Flutter 3.38.2
+- Flutter Commit: b5990e5ccc5e325fd24f0746e7d6689bbebc7c65
+- Built on: 2026-07-23 10:35:05 UTC
+- Size: 32M
+- Platform: Linux ARM64
+- Build Type: Release
+- Features: Fontconfig enabled
+- Built by: GitHub Actions
+
+
+## Flutter 3.44.8
+- Flutter Commit: 058e0af2c2b57e369d905a03ac9748b0ebf543c6
+- Built on: 2026-07-24 02:21:11 UTC
+- Size: 16M
+- Platform: Linux ARM64
+- Build Type: Release
+- Features: Fontconfig enabled
+- Built by: GitHub Actions
+## Flutter 3.38.3
+- Flutter Commit: 13e658725ddaa270601426d1485636157e38c34c
+- Built on: 2026-07-26 12:50:16 UTC
+- Size: 32M
+- Platform: Linux ARM64
+- Build Type: Release
+- Features: Fontconfig enabled
+- Built by: GitHub Actions
+
+## Flutter 3.38.4
+- Flutter Commit: a5cb96369ef86c7e85abf5d662a1ca5d89775053
+- Built on: 2026-07-28 11:42:05 UTC
+- Size: 32M
+- Platform: Linux ARM64
+- Build Type: Release
+- Features: Fontconfig enabled
+- Built by: GitHub Actions
+
+
+## Flutter 3.44.9
+- Flutter Commit: 6b182d2c7585eba26d4edce0f97630effd256c33
+- Built on: 2026-08-07 01:55:49 UTC
+- Size: 16M
+- Platform: Linux ARM64
+- Build Type: Release
+- Features: Fontconfig enabled
+- Built by: GitHub Actions
+
+
+## Flutter 3.47.0
+- Flutter Commit: 4cf24164269a5ebf0c16a028a00727d0e77bbb05
+- Built on: 2026-08-12 20:41:45 UTC
+- Size: 16M
+- Platform: Linux ARM64
+- Build Type: Release
+- Features: Fontconfig enabled
+- Built by: GitHub Actions
+
+
+## Flutter 3.47.1
+- Flutter Commit: 6655482ec06e547f90abf8ae7590466f4415978d
+- Built on: 2026-08-20 03:31:44 UTC
+- Size: 16M
+- Platform: Linux ARM64
+- Build Type: Release
+- Features: Fontconfig enabled
+- Built by: GitHub Actions
+
+
+## Flutter 3.47.2
+- Flutter Commit: d3b14c876900e553bc736ca19295fc09e3853e8e
+- Built on: 2026-08-27 23:35:16 UTC
+- Size: 16M
+- Platform: Linux ARM64
+- Build Type: Release
+- Features: Fontconfig enabled
+- Built by: GitHub Actions
+
+
+## Flutter 3.47.3
+- Flutter Commit: e8113bf45620cbeb8aff64947ee4c93e16adb4cf
+- Built on: 2026-09-09 22:16:50 UTC
+- Size: 16M
+- Platform: Linux ARM64
+- Build Type: Release
+- Features: Fontconfig enabled
+- Built by: GitHub Actions
+
+
+## Flutter 3.47.4
+- Flutter Commit: 9584c6713b324636289d067944a46fd6b49df14b
+- Built on: 2026-09-11 22:51:10 UTC
+- Size: 16M
+- Platform: Linux ARM64
+- Build Type: Release
+- Features: Fontconfig enabled
+- Built by: GitHub Actions
+
+
+## Flutter 3.47.5
+- Flutter Commit: 6a19cca56475dbfba1478ee68d7bd0c2ef891da1
+- Built on: 2026-09-18 22:12:22 UTC
+- Size: 16M
+- Platform: Linux ARM64
+- Build Type: Release
+- Features: Fontconfig enabled
+- Built by: GitHub Actions
+
+
+## Flutter 3.47.6
+- Flutter Commit: 5fc346839b5d0eef006ed8404392afb4dfae428d
+- Built on: 2026-10-02 00:36:53 UTC
+- Size: 16M
+- Platform: Linux ARM64
+- Build Type: Release
+- Features: Fontconfig enabled
+- Built by: GitHub Actions
+
+
+## Flutter 3.47.7
+- Flutter Commit: abaf9c523780a608bd46686fd5e53740a07077f8
+- Built on: 2026-10-09 00:17:28 UTC
+- Size: 16M
+- Platform: Linux ARM64
+- Build Type: Release
+- Features: Fontconfig enabled
+- Built by: GitHub Actions
+
+
+## Flutter 3.47.8
+- Flutter Commit: 737ba8f885dc774b53b442759999a312c9461e4e
+- Built on: 2026-10-23 23:07:49 UTC
+- Size: 16M
+- Platform: Linux ARM64
+- Build Type: Release
+- Features: Fontconfig enabled
+- Built by: GitHub Actions
+
+
+## Flutter 3.47.9
+- Flutter Commit: c197ca5199e9ee5661e865596c9c07294dfab51c
+- Built on: 2026-10-30 00:10:59 UTC
 - Size: 16M
 - Platform: Linux ARM64
 - Build Type: Release
